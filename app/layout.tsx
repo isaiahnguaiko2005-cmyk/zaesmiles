@@ -4,6 +4,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
+import SiteChrome from "@/components/SiteChrome";
 
 // Live site URL. Link previews (og:image etc.) are built from this, so it must be a
 // domain that actually resolves. Swap to the custom domain once one is bought.
@@ -61,12 +62,14 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <Nav />
+        <SiteChrome><Nav /></SiteChrome>
         <main id="main-content" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <Footer />
-        <StickyCTA />
+        <SiteChrome>
+          <Footer />
+          <StickyCTA />
+        </SiteChrome>
       </body>
     </html>
   );

@@ -196,9 +196,7 @@ export default function MediaKit() {
             Get in Touch&nbsp;&rarr;
           </a>
           <a
-            href="https://canva.link/cqq4b3dqwf0xrzm"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/ugc"
             className="btn btn-ink-outline"
           >
             View Portfolio
@@ -379,11 +377,8 @@ export default function MediaKit() {
               </p>
             </div>
             <a
-              href="https://canva.link/cqq4b3dqwf0xrzm"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/ugc"
               className="btn btn-outline flex-shrink-0"
-              aria-label="View UGC Portfolio, opens in new tab"
             >
               View Portfolio&nbsp;&rarr;
             </a>
