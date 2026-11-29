@@ -1,0 +1,173 @@
+{
+  "asOf": "2026-11-28",
+  "total": {
+    "impressions": 10937,
+    "hookRate": 16.3,
+    "watchPct": 66.6,
+    "ctr": 0.81,
+    "clicks": 89,
+    "ads": 47
+  },
+  "bestAt300Impressions": {
+    "hookRate": 21.4,
+    "watchPct": 80.0,
+    "ctr": 1.16
+  },
+  "angles": [
+    {
+      "angle": "meaning",
+      "impressions": 3982,
+      "hookRate": 16.4,
+      "watchPct": 76.3,
+      "ctr": 0.58,
+      "clicks": 23,
+      "ads": 8
+    },
+    {
+      "angle": "builds churches",
+      "impressions": 2540,
+      "hookRate": 17.1,
+      "watchPct": 63.1,
+      "ctr": 0.87,
+      "clicks": 22,
+      "ads": 6
+    },
+    {
+      "angle": "looks expensive / not a Rolex",
+      "impressions": 1307,
+      "hookRate": 16.8,
+      "watchPct": 62.9,
+      "ctr": 0.92,
+      "clicks": 12,
+      "ads": 16
+    },
+    {
+      "angle": "gift",
+      "impressions": 1205,
+      "hookRate": 14.1,
+      "watchPct": 53.0,
+      "ctr": 1.16,
+      "clicks": 14,
+      "ads": 1
+    },
+    {
+      "angle": "risk reversal",
+      "impressions": 1020,
+      "hookRate": 16.3,
+      "watchPct": 60.9,
+      "ctr": 0.98,
+      "clicks": 10,
+      "ads": 3
+    },
+    {
+      "angle": "fake-out / objection list",
+      "impressions": 324,
+      "hookRate": 16.1,
+      "watchPct": 63.7,
+      "ctr": 0.93,
+      "clicks": 3,
+      "ads": 2
+    },
+    {
+      "angle": "identity + risk reversal",
+      "impressions": 303,
+      "hookRate": 13.6,
+      "watchPct": 63.1,
+      "ctr": 0.66,
+      "clicks": 2,
+      "ads": 2
+    },
+    {
+      "angle": "urgency/offer",
+      "impressions": 256,
+      "hookRate": 18.3,
+      "watchPct": 65.5,
+      "ctr": 1.17,
+      "clicks": 3,
+      "ads": 5
+    },
+    {
+      "angle": "quality proof",
+      "impressions": 0,
+      "hookRate": 0,
+      "watchPct": 0,
+      "ctr": 0,
+      "clicks": 0,
+      "ads": 4
+    }
+  ],
+  "clips": {
+    "yhwh-unboxing": {
+      "impressions": 2208,
+      "hookRate": 16.5,
+      "watchPct": 76.8,
+      "ctr": 0.54,
+      "clicks": 12,
+      "ads": 1
+    },
+    "yhwh-gift": {
+      "impressions": 1205,
+      "hookRate": 14.1,
+      "watchPct": 53.0,
+      "ctr": 1.16,
+      "clicks": 14,
+      "ads": 1
+    },
+    "yhwh-church": {
+      "impressions": 1057,
+      "hookRate": 12.8,
+      "watchPct": 62.8,
+      "ctr": 0.66,
+      "clicks": 7,
+      "ads": 1
+    },
+    "yhwh-buy-church": {
+      "impressions": 812,
+      "hookRate": 20.6,
+      "watchPct": 62.6,
+      "ctr": 1.11,
+      "clicks": 9,
+      "ads": 1
+    },
+    "yhwh-rolex": {
+      "impressions": 964,
+      "hookRate": 16.1,
+      "watchPct": 64.9,
+      "ctr": 0.83,
+      "clicks": 8,
+      "ads": 1
+    },
+    "yhwh-reminder": {
+      "impressions": 346,
+      "hookRate": 21.4,
+      "watchPct": 75.6,
+      "ctr": 0.58,
+      "clicks": 2,
+      "ads": 1
+    },
+    "yhwh-not-a-watch": {
+      "impressions": 527,
+      "hookRate": 12.7,
+      "watchPct": 80.0,
+      "ctr": 0.57,
+      "clicks": 3,
+      "ads": 1
+    },
+    "yhwh-silver-talk": {
+      "impressions": 303,
+      "hookRate": 13.6,
+      "watchPct": 63.1,
+      "ctr": 0.66,
+      "clicks": 2,
+      "ads": 2
+    },
+    "yhwh-gold-talk": {
+      "impressions": 324,
+      "hookRate": 16.1,
+      "watchPct": 63.7,
+      "ctr": 0.93,
+      "clicks": 3,
+      "ads": 2
+    }
+  }
+}

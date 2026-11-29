@@ -1,0 +1,50 @@
+/* Standalone look for /ugc. Everything is scoped under .ugc-root so the main site is untouched. */
+.ugc-root {
+  --u-paper: #e6eaef;   /* daylight grey */
+  --u-card: #ffffff;
+  --u-ink: #16203a;     /* deep navy text */
+  --u-muted: #5a6478;
+  --u-line: #c9d0da;
+  --u-cobalt: #2c46f0;  /* data */
+  --u-sun: #ffc53d;     /* "viewers stayed to here" */
+  --u-night: #0e1630;   /* video wells */
+  font-family: var(--font-ugc), system-ui, sans-serif;
+  background: var(--u-paper);
+  color: var(--u-ink);
+  min-height: 100vh;
+  font-feature-settings: "tnum" 1;
+}
+.ugc-root a:not(.ugc-btn) { color: inherit; }
+.ugc-root :focus-visible { outline: 3px solid var(--u-cobalt); outline-offset: 3px; }
+
+.ugc-wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+@media (min-width: 640px) { .ugc-wrap { padding: 0 2rem; } }
+
+.ugc-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 1.4rem; border-radius: 999px;
+  font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer;
+  border: 2px solid var(--u-ink); transition: background-color .15s, color .15s, transform .15s;
+}
+.ugc-btn-solid { background: var(--u-ink); color: #fff; }
+.ugc-btn-solid:hover { background: var(--u-cobalt); border-color: var(--u-cobalt); }
+.ugc-btn-ghost { background: transparent; color: var(--u-ink); }
+.ugc-btn-ghost:hover { background: var(--u-ink); color: #fff; }
+.ugc-btn:active { transform: scale(.98); }
+
+/* Retention bar: track, played fill, and the average-watched tick */
+.ugc-ret { position: relative; height: 10px; background: var(--u-line); border-radius: 999px; }
+.ugc-ret-fill { position: absolute; inset: 0 auto 0 0; background: var(--u-cobalt); border-radius: 999px; }
+.ugc-ret-tick { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; background: var(--u-sun); border-radius: 2px; box-shadow: 0 0 0 2px var(--u-ink); }
+.ugc-ret-hero .ugc-ret-fill { width: 0; animation: ugc-fill 1.6s cubic-bezier(.22,1,.36,1) .3s forwards; }
+@keyframes ugc-fill { to { width: var(--to); } }
+@media (prefers-reduced-motion: reduce) {
+  .ugc-ret-hero .ugc-ret-fill { animation: none; width: var(--to); }
+  .ugc-btn { transition: none; }
+}
+
+.ugc-input {
+  width: 100%; min-height: 48px; padding: .7rem .9rem; border-radius: 12px;
+  background: #fff; color: var(--u-ink); border: 1.5px solid var(--u-line); font: inherit; font-size: 1rem;
+}
+.ugc-input:focus { border-color: var(--u-cobalt); outline: none; box-shadow: 0 0 0 3px rgba(44,70,240,.2); }
