@@ -33,21 +33,16 @@ const faqs = [
   { q: "Where do the stats come from?", a: `Meta ad reports through Trybe for ${total.ads} YHWH Timepieces ads, as of ${asOf}. “Watched” is the average share of each video people viewed.` },
 ];
 
-function Retention({ watch, played, hero }: { watch: number; played?: number; hero?: boolean }) {
+function Retention({ watch, played }: { watch: number; played?: number }) {
   return (
-    <div
-      className={`ugc-ret${hero ? " ugc-ret-hero" : ""}`}
-      role="img"
-      aria-label={`Viewers watched ${watch}% of this video on average`}
-      style={hero ? ({ ["--to" as string]: `${watch}%` } as React.CSSProperties) : undefined}
-    >
-      <div className="ugc-ret-fill" style={hero ? undefined : { width: `${played ?? 0}%` }} />
+    <div className="ugc-ret" role="img" aria-label={`Viewers watched ${watch}% of this video on average`}>
+      <div className="ugc-ret-fill" style={{ width: `${played ?? 0}%` }} />
       <div className="ugc-ret-tick" style={{ left: `${watch}%` }} />
     </div>
   );
 }
 
-function ClipCard({ clip, playingId, onPlay }: { clip: UgcClip; playingId: string | null; onPlay: (id: string | null) => void }) {
+function ClipCard({ clip, playingId, onPlay }: { clip: UgcClip; playingId: string | null; onPlay: React.Dispatch<React.SetStateAction<string | null>> }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [played, setPlayed] = useState(0);
   const s = ugcStats.clips[clip.id];
@@ -88,7 +83,7 @@ function ClipCard({ clip, playingId, onPlay }: { clip: UgcClip; playingId: strin
             if (v.duration) setPlayed((v.currentTime / v.duration) * 100);
           }}
           onEnded={() => onPlay(null)}
-          onPause={() => playing && onPlay(null)}
+          onPause={() => onPlay((cur) => (cur === clip.id ? null : cur))}
           className="absolute inset-0 w-full h-full object-cover"
         />
         {!playing && (
@@ -189,6 +184,7 @@ function QuoteForm() {
 export default function UgcPortfolio() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [heroPlayed, setHeroPlayed] = useState(0);
   const clips = filter === "All" ? ugcClips : ugcClips.filter((c) => c.format === filter);
   const hero = ugcStats.clips[HERO_ID];
   const unboxing = ugcStats.clips["yhwh-unboxing"];
@@ -228,13 +224,17 @@ export default function UgcPortfolio() {
                 src={`/ugc/videos/${HERO_ID}.mp4`}
                 poster={`/ugc/posters/${HERO_ID}.jpg`}
                 autoPlay muted loop playsInline preload="metadata"
+                onTimeUpdate={(e) => {
+                  const v = e.currentTarget;
+                  if (v.duration) setHeroPlayed((v.currentTime / v.duration) * 100);
+                }}
                 aria-label="Talking-head ad for YHWH Timepieces, playing without sound"
                 className="absolute inset-0 w-full h-full object-cover"
               />
             </div>
           </div>
           <figcaption className="mt-5">
-            <Retention watch={hero.watchPct} hero />
+            <Retention watch={hero.watchPct} played={heroPlayed} />
             <div className="flex justify-between gap-3 mt-2 text-sm" style={{ color: "var(--u-muted)" }}>
               <span>Average viewer stayed to the yellow mark</span>
               <strong style={{ color: "var(--u-ink)" }}>{hero.watchPct}%</strong>
