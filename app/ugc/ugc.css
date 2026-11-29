@@ -36,10 +36,7 @@
 .ugc-ret { position: relative; height: 10px; background: var(--u-line); border-radius: 999px; }
 .ugc-ret-fill { position: absolute; inset: 0 auto 0 0; background: var(--u-cobalt); border-radius: 999px; }
 .ugc-ret-tick { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; background: var(--u-sun); border-radius: 2px; box-shadow: 0 0 0 2px var(--u-ink); }
-.ugc-ret-hero .ugc-ret-fill { width: 0; animation: ugc-fill 1.6s cubic-bezier(.22,1,.36,1) .3s forwards; }
-@keyframes ugc-fill { to { width: var(--to); } }
 @media (prefers-reduced-motion: reduce) {
-  .ugc-ret-hero .ugc-ret-fill { animation: none; width: var(--to); }
   .ugc-btn { transition: none; }
 }
 
