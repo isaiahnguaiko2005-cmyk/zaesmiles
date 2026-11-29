@@ -36,8 +36,18 @@
 .ugc-ret { position: relative; height: 10px; background: var(--u-line); border-radius: 999px; }
 .ugc-ret-fill { position: absolute; inset: 0 auto 0 0; background: var(--u-cobalt); border-radius: 999px; }
 .ugc-ret-tick { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; background: var(--u-sun); border-radius: 2px; box-shadow: 0 0 0 2px var(--u-ink); }
+/* UGC / Sponsorships switch at the top of the page */
+.ugc-tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--u-card); border: 1.5px solid var(--u-line); border-radius: 999px; }
+.ugc-tab {
+  min-height: 40px; padding: 0 1.1rem; border-radius: 999px; border: 0; background: transparent; cursor: pointer;
+  font: inherit; font-weight: 600; font-size: .95rem; color: var(--u-muted); transition: background-color .15s, color .15s;
+  touch-action: manipulation;
+}
+.ugc-tab:hover { color: var(--u-ink); }
+.ugc-tab[aria-selected="true"] { background: var(--u-ink); color: #fff; }
+
 @media (prefers-reduced-motion: reduce) {
-  .ugc-btn { transition: none; }
+  .ugc-btn, .ugc-tab { transition: none; }
 }
 
 .ugc-input {

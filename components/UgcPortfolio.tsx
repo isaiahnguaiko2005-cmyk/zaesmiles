@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { ugcClips, ugcStats, UGC_EMAIL, UGC_INSTAGRAM, type UgcClip, type UgcFormat } from "@/data/ugc";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ugcClips, ugcStats, audience, sponsoredOffers, NEEDS, UGC_EMAIL, UGC_INSTAGRAM, type Need, type UgcClip, type UgcFormat } from "@/data/ugc";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 const total = ugcStats.total;
@@ -23,6 +23,19 @@ const steps = [
   { t: "Scripts", d: "Each video gets 2 to 3 hooks, written from what's already working in your niche." },
   { t: "Film and edit", d: "Shot in natural light, captions burned in, sized for Reels, TikTok and Meta ads." },
   { t: "Re-cut from data", d: "Send me the ad numbers. I find where viewers drop off and cut new versions." },
+];
+
+// The page has two tabs: UGC (videos for the brand's own ads) and Sponsorships (posts on Mitch's pages).
+type Mode = "ugc" | "sponsored";
+const TABS: { id: Mode; label: string }[] = [
+  { id: "ugc", label: "UGC" },
+  { id: "sponsored", label: "Sponsorships" },
+];
+const SPONSORED_NEED: Need = "A sponsored post on your page";
+
+const sponsoredFaqs = [
+  { q: "What does it cost?", a: "Rates depend on the placement and how long it stays up. Fill in the form or DM me and I'll send a quote, usually the same day." },
+  { q: "Want videos for your own ads instead?", a: "That's UGC. Switch to the UGC tab at the top to see the ads I've made and their stats." },
 ];
 
 const faqs = [
@@ -117,6 +130,35 @@ function ClipCard({ clip, playingId, onPlay }: { clip: UgcClip; playingId: strin
   );
 }
 
+// A labelled horizontal bar for audience shares, drawn on the same track as the retention bars.
+function Share({ label, pct }: { label: string; pct: number }) {
+  return (
+    <li className="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-3 text-sm">
+      <span>{label}</span>
+      <span className="ugc-ret" style={{ height: 8 }} aria-hidden>
+        <span className="ugc-ret-fill" style={{ width: `${pct}%` }} />
+      </span>
+      <span className="text-right font-semibold">{pct}%</span>
+    </li>
+  );
+}
+
+function Split({ platform, men }: { platform: string; men: number }) {
+  const women = Math.round((100 - men) * 10) / 10;
+  return (
+    <li>
+      <div className="flex justify-between text-sm mb-2">
+        <span className="font-semibold">{platform}</span>
+        <span style={{ color: "var(--u-muted)" }}>{men}% men, {women}% women</span>
+      </div>
+      <div className="flex h-2 rounded-full overflow-hidden" aria-hidden>
+        <span style={{ width: `${men}%`, background: "var(--u-cobalt)" }} />
+        <span style={{ width: `${women}%`, background: "var(--u-sun)" }} />
+      </div>
+    </li>
+  );
+}
+
 // Defined outside QuoteForm so inputs keep focus between renders.
 function L({ children, wide }: { children: React.ReactNode; wide?: boolean }) {
   return <label className={`block ${wide ? "sm:col-span-2" : ""}`}>{children}</label>;
@@ -125,7 +167,7 @@ function T({ children }: { children: React.ReactNode }) {
   return <span className="block text-sm font-semibold mb-1.5">{children}</span>;
 }
 
-function QuoteForm() {
+function QuoteForm({ need, setNeed }: { need: Need; setNeed: (n: Need) => void }) {
   const [f, setF] = useState({
     name: "", email: "", brand: "", site: "", product: "", videos: "1",
     usage: "Organic only", duration: "Not sure yet", whitelisting: "Not sure yet",
@@ -135,15 +177,19 @@ function QuoteForm() {
   const paid = f.usage !== "Organic only";
   const href = useMemo(() => {
     const body = [
-      `Name: ${f.name}`, `Email: ${f.email}`, `Brand: ${f.brand}`, `Website: ${f.site}`, `Product: ${f.product}`,
+      `Looking for: ${need}`, `Name: ${f.name}`, `Email: ${f.email}`, `Brand: ${f.brand}`, `Website: ${f.site}`, `Product: ${f.product}`,
       `Number of videos: ${f.videos}`, `Usage: ${f.usage}${paid ? ` (${f.duration})` : ""}`, `Whitelisting: ${f.whitelisting}`,
       `Deadline: ${f.deadline || "Flexible"}`, `Budget range: ${f.budget}`, "", f.notes,
     ].join("\n");
-    return `mailto:${UGC_EMAIL}?subject=${encodeURIComponent(`UGC quote request: ${f.brand || "new brand"}`)}&body=${encodeURIComponent(body)}`;
-  }, [f, paid]);
+    return `mailto:${UGC_EMAIL}?subject=${encodeURIComponent(`${need === "A sponsored post on your page" ? "Sponsored post" : "UGC"} quote request: ${f.brand || "new brand"}`)}&body=${encodeURIComponent(body)}`;
+  }, [f, paid, need]);
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); window.location.href = href; }} className="grid sm:grid-cols-2 gap-4">
+      <L wide><T>What do you need?</T>
+        <select className="ugc-input" value={need} onChange={(e) => setNeed(e.target.value as Need)}>
+          {NEEDS.map((n) => <option key={n}>{n}</option>)}
+        </select></L>
       <L><T>Your name</T><input required className="ugc-input" value={f.name} onChange={set("name")} autoComplete="name" /></L>
       <L><T>Your email</T><input required type="email" className="ugc-input" value={f.email} onChange={set("email")} autoComplete="email" /></L>
       <L><T>Brand</T><input required className="ugc-input" value={f.brand} onChange={set("brand")} autoComplete="organization" /></L>
@@ -185,7 +231,51 @@ export default function UgcPortfolio() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [heroPlayed, setHeroPlayed] = useState(0);
+  const [need, setNeed] = useState<Need>(NEEDS[0]);
+  const [mode, setMode] = useState<Mode>("ugc");
   const clips = filter === "All" ? ugcClips : ugcClips.filter((c) => c.format === filter);
+
+  // /ugc#sponsored (and the old /partnerships redirect) opens the Sponsorships tab.
+  useEffect(() => {
+    // Only "#sponsored" picks a tab; in-page anchors like #quote leave the current tab alone.
+    const sync = () => {
+      if (window.location.hash !== "#sponsored") return;
+      setMode("sponsored");
+      setNeed(SPONSORED_NEED);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  const switchTo = (m: Mode) => {
+    if (m === mode) return;
+    setMode(m);
+    setNeed(m === "sponsored" ? SPONSORED_NEED : NEEDS[0]);
+    document.querySelectorAll<HTMLVideoElement>("video[data-ugc]").forEach((v) => v.pause());
+    history.replaceState(null, "", m === "sponsored" ? "#sponsored" : window.location.pathname);
+    window.scrollTo({ top: 0 });
+  };
+
+  const brands = (
+    <section aria-label="Brands I've made content for" className="ugc-wrap pb-16 md:pb-20">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-6" style={{ borderTop: "1px solid var(--u-line)" }}>
+        <span className="text-sm" style={{ color: "var(--u-muted)" }}>Content for</span>
+        <span className="font-bold tracking-tight">YHWH Timepieces</span>
+        {[
+          { name: "OLOV", logo: "/logos/olov-trimmer.jpg" },
+          { name: "Based Bodyworks", logo: "/logos/based-bodyworks.jpg" },
+          { name: "Crispy Halal", logo: "/logos/crispy-halal.png" },
+        ].map((b) => (
+          <span key={b.name} className="flex items-center gap-2.5 font-bold tracking-tight">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={b.logo} alt="" width={32} height={32} className="rounded-full object-cover" style={{ width: 32, height: 32 }} />
+            {b.name}
+          </span>
+        ))}
+      </div>
+    </section>
+  );
   const hero = ugcStats.clips[HERO_ID];
   const unboxing = ugcStats.clips["yhwh-unboxing"];
   const angles = ugcStats.angles.filter((a) => a.impressions >= 250 && ANGLE_LABELS[a.angle]).sort((a, b) => b.watchPct - a.watchPct);
@@ -193,11 +283,37 @@ export default function UgcPortfolio() {
   return (
     <div className="ugc-page">
       {/* Header */}
-      <header className="ugc-wrap flex items-center justify-between gap-4 py-5">
-        <a href="#top" className="font-bold text-lg tracking-tight no-underline">Isaiah Nguaiko <span style={{ color: "var(--u-muted)", fontWeight: 500 }}>UGC</span></a>
-        <a href="#quote" className="ugc-btn ugc-btn-solid" style={{ minHeight: 44, padding: "0 1.1rem", fontSize: ".95rem" }}>Get a quote</a>
+      <header className="ugc-wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-5 pb-8 sm:py-5">
+        <span className="order-1 font-bold text-lg tracking-tight">Isaiah Nguaiko <span style={{ color: "var(--u-muted)", fontWeight: 500 }}>Portfolio</span></span>
+        <div role="tablist" aria-label="What are you reaching out for?" className="ugc-tabs order-3 w-full justify-center sm:order-2 sm:w-auto">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              id={`tab-${t.id}`}
+              aria-selected={mode === t.id}
+              aria-controls={`panel-${t.id}`}
+              tabIndex={mode === t.id ? 0 : -1}
+              onClick={() => switchTo(t.id)}
+              onKeyDown={(e) => {
+                if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                e.preventDefault();
+                const next = TABS[(TABS.findIndex((x) => x.id === mode) + 1) % TABS.length].id;
+                switchTo(next);
+                document.getElementById(`tab-${next}`)?.focus();
+              }}
+              className="ugc-tab flex-1 sm:flex-none"
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <a href="#quote" className="order-2 sm:order-3 ugc-btn ugc-btn-solid" style={{ minHeight: 44, padding: "0 1.1rem", fontSize: ".95rem" }}>Get a quote</a>
       </header>
 
+      {mode === "ugc" ? (
+      <div id="panel-ugc" role="tabpanel" aria-labelledby="tab-ugc">
       {/* Hero */}
       <section id="top" className="ugc-wrap grid md:grid-cols-[1.25fr_1fr] gap-10 md:gap-16 items-center pt-6 pb-16 md:pt-12 md:pb-24">
         <div>
@@ -242,6 +358,8 @@ export default function UgcPortfolio() {
           </figcaption>
         </figure>
       </section>
+
+      {brands}
 
       {/* Work */}
       <section id="work" className="scroll-mt-4 pb-20 md:pb-28">
@@ -328,9 +446,53 @@ export default function UgcPortfolio() {
               A dedicated TikTok or Instagram account for your app, with 1 to 2 posts a day in my niche: making friends, college life and the gym.
             </p>
           </div>
-          <a href="#quote" className="ugc-btn ugc-btn-ghost">Ask about app accounts</a>
+          <a href="#quote" onClick={() => setNeed("An app account")} className="ugc-btn ugc-btn-ghost">Ask about app accounts</a>
         </div>
       </section>
+
+      </div>
+      ) : (
+      <div id="panel-sponsored" role="tabpanel" aria-labelledby="tab-sponsored">
+      {/* Sponsored posts on Mitch's own pages (the old media kit) */}
+      <section id="sponsored" className="scroll-mt-4 pt-6 pb-16 md:pt-12 md:pb-24">
+        <div className="ugc-wrap grid lg:grid-cols-[1fr_1.05fr] gap-x-16 gap-y-10">
+          <div>
+            <h1 className="font-extrabold tracking-tight max-w-[34rem]" style={{ fontSize: "clamp(2.3rem, 6vw, 4rem)", lineHeight: 1, letterSpacing: "-0.03em" }}>Want a post on my own page?</h1>
+            <p className="mt-4 leading-relaxed max-w-[34rem]" style={{ color: "var(--u-muted)", fontSize: "1.05rem" }}>
+              On my own accounts I make short videos about social anxiety, dating and conversation, backed by research. I have{" "}
+              <strong style={{ color: "var(--u-ink)" }}>{audience.followers} followers</strong> across TikTok and Instagram,{" "}
+              <strong style={{ color: "var(--u-ink)" }}>{audience.views30d} views</strong> in the last 30 days and a{" "}
+              <strong style={{ color: "var(--u-ink)" }}>{audience.engagement} engagement rate</strong>.
+            </p>
+            <ul className="mt-8">
+              {sponsoredOffers.map((o) => (
+                <li key={o.t} className="py-4 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-2" style={{ borderTop: "1px solid var(--u-line)" }}>
+                  <div className="flex-1">
+                    <span className="block font-semibold">{o.t}</span>
+                    <span className="block text-sm mt-1" style={{ color: "var(--u-muted)" }}>{o.d}</span>
+                  </div>
+                  <a href="#quote" onClick={() => setNeed("A sponsored post on your page")} className="text-sm font-semibold underline underline-offset-4" style={{ color: "var(--u-cobalt)" }}>
+                    Ask about this
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-[20px] p-6 md:p-8 self-start" style={{ background: "var(--u-card)" }}>
+            <h3 className="font-bold text-xl">Who watches</h3>
+            <p className="text-sm mt-1" style={{ color: "var(--u-muted)" }}>From my Instagram and TikTok insights.</p>
+            <h4 className="font-semibold mt-6 mb-3">Age, Instagram</h4>
+            <ul className="space-y-2.5">{audience.age.map((a) => <Share key={a.label} {...a} />)}</ul>
+            <h4 className="font-semibold mt-7 mb-3">Men and women</h4>
+            <ul className="space-y-4">{audience.gender.map((g) => <Split key={g.platform} {...g} />)}</ul>
+            <h4 className="font-semibold mt-7 mb-3">Top countries</h4>
+            <ul className="space-y-2.5">{audience.countries.map((c) => <Share key={c.label} {...c} />)}</ul>
+          </div>
+        </div>
+      </section>
+      {brands}
+      </div>
+      )}
 
       {/* Quote */}
       <section id="quote" className="scroll-mt-4 py-20 md:py-28" style={{ background: "var(--u-card)" }}>
@@ -338,13 +500,13 @@ export default function UgcPortfolio() {
           <div>
             <h2 className="font-bold tracking-tight" style={{ fontSize: "clamp(1.9rem, 4.5vw, 3rem)", lineHeight: 1.05 }}>Get a quote</h2>
             <p className="mt-4 leading-relaxed max-w-[30rem]" style={{ color: "var(--u-muted)" }}>
-              Rates depend on deliverables and usage. Tell me what you need, or DM{" "}
+              Rates depend on deliverables and usage, for UGC and for posts on my page. Tell me what you need, or DM{" "}
               <a href={UGC_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="underline font-semibold" style={{ color: "var(--u-ink)" }}>@zae.smiles</a>.
             </p>
           </div>
-          <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2"><QuoteForm /></div>
+          <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2"><QuoteForm need={need} setNeed={setNeed} /></div>
           <div className="space-y-2">
-              {faqs.map((f) => (
+              {(mode === "sponsored" ? sponsoredFaqs : faqs).map((f) => (
                 <details key={f.q} className="group rounded-2xl px-5 py-4" style={{ background: "var(--u-paper)" }}>
                   <summary className="font-semibold cursor-pointer list-none flex justify-between gap-4">
                     {f.q}<span aria-hidden className="transition-transform group-open:rotate-45" style={{ color: "var(--u-cobalt)" }}>+</span>

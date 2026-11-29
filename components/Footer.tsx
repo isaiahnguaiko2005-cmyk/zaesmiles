@@ -5,8 +5,7 @@ const FOOTER_LINKS = [
   { label: "About", href: "/about" },
   { label: "Free Guides", href: "/guides" },
   { label: "Products", href: "/products" },
-  { label: "For Brands", href: "/partnerships" },
-  { label: "UGC Portfolio", href: "/ugc" },
+  { label: "For Brands", href: "/ugc" },
   { label: "Ask Mitch", href: "/ask" },
   { label: "Coaching", href: "/coaching" },
 ];

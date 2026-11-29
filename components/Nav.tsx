@@ -11,8 +11,7 @@ const LINKS: { label: string; href: string }[] = [
   { label: "About", href: "/about" },
   { label: "Free Guides", href: "/guides" },
   { label: "Products", href: "/products" },
-  { label: "For Brands", href: "/partnerships" },
-  { label: "UGC", href: "/ugc" },
+  { label: "For Brands", href: "/ugc" },
   { label: "Ask", href: "/ask" },
   { label: "Coaching", href: "/coaching" },
 ];

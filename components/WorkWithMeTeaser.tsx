@@ -25,14 +25,14 @@ export default function WorkWithMeTeaser() {
         >
           12.2K+ combined followers, 9.8M+ views in the last 30 days, and
           research-backed content that people share and come back to. Full
-          numbers, audience breakdown, and what I offer are all in the media kit.
+          numbers, audience breakdown, and what I offer are all on my brand page.
         </p>
         <div className="flex flex-wrap justify-center gap-4 mb-14">
           <Link
-            href="/partnerships"
+            href="/ugc#sponsored"
             className="btn btn-ink"
           >
-            View Media Kit&nbsp;&rarr;
+            See brand page&nbsp;&rarr;
           </Link>
           <a
             href="mailto:isaiahnguaiko6@gmail.com"
