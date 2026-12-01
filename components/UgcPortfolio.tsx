@@ -44,7 +44,7 @@ const faqs = [
   { q: "Can you run as paid ads or from your handle?", a: "Yes. Paid-ad usage is quoted by length, usually 30, 60 or 90 days. Whitelisting and Spark codes are available too." },
   { q: "How fast is turnaround?", a: "Usually 5 to 7 days after the product arrives. Rush is possible." },
   { q: "Do you run dedicated accounts for apps?", a: "Yes. I can run a dedicated TikTok or Instagram account for your app (Canvas UGC) with 1 to 2 posts a day." },
-  { q: "Where do the stats come from?", a: `Meta ad reports through Trybe for ${total.ads} YHWH Timepieces ads, as of ${asOf}. “Watched” is the average share of each video people viewed. The Instagram numbers come from Instagram's own insights, shown live in my 1stCollab media kit.` },
+  { q: "Where do the stats come from?", a: `Meta ad reports through Trybe for ${total.ads} YHWH Timepieces ads, as of ${asOf}. “Watched” is the average share of each video people viewed. The Instagram numbers come from Instagram's own insights for my last 90 days.` },
 ];
 
 function Retention({ watch, played }: { watch: number; played?: number }) {
@@ -337,7 +337,7 @@ export default function UgcPortfolio() {
           </div>
           <p className="mt-8 text-sm leading-relaxed" style={{ color: "var(--u-muted)" }}>
             My own pages are where I test hooks. My last {instagram.reels} Instagram reels reached {fmt(instagram.avgReach)} accounts each on average, with {instagram.engagement}% engagement, and the top one hit {instagram.topReelViews} views. One TikTok reached 4.2M.{" "}
-            <a href={instagram.kit} target="_blank" rel="noopener noreferrer" className="underline">See the Instagram numbers</a> (last 90 days, as of {igAsOf}).
+            <a href="#sponsored" onClick={(e) => { e.preventDefault(); switchTo("sponsored"); }} className="underline">See my page stats</a> (last 90 days, as of {igAsOf}).
           </p>
         </div>
 
