@@ -75,9 +75,16 @@ export default function WaitlistPage() {
           room, until Mitch is just you.
         </p>
 
-        <div className="mb-12">
+        <div className="mb-6">
           <LaunchCountdown />
         </div>
+        <p
+          className="font-outfit font-light leading-relaxed mx-auto mb-12"
+          style={{ color: "rgba(245,240,232,0.6)", fontSize: "0.9375rem", maxWidth: "34rem" }}
+        >
+          Why {LAUNCH_LABEL}: I&apos;m going deeper on the method and the psychology behind it, and
+          adding what early beta testers asked for. The waitlist still gets it first.
+        </p>
 
         <div
           id="join"
