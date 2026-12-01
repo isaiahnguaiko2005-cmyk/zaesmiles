@@ -31,6 +31,8 @@
 .ugc-btn-ghost { background: transparent; color: var(--u-ink); }
 .ugc-btn-ghost:hover { background: var(--u-ink); color: #fff; }
 .ugc-btn:active { transform: scale(.98); }
+/* Small "Back to main website" pill above the header */
+.ugc-back { min-height: 40px; padding: 0 1rem; font-size: .9rem; gap: .4rem; border-width: 1.5px; }
 
 /* Retention bar: track, played fill, and the average-watched tick */
 .ugc-ret { position: relative; height: 10px; background: var(--u-line); border-radius: 999px; }

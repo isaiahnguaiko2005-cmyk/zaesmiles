@@ -282,6 +282,13 @@ export default function UgcPortfolio() {
 
   return (
     <div className="ugc-page">
+      {/* Way back to the main site. Always shown, since brands often land here from a direct link. */}
+      <nav aria-label="Site" className="ugc-wrap" style={{ paddingTop: "1rem" }}>
+        <a href="/" className="ugc-btn ugc-btn-ghost ugc-back">
+          <span aria-hidden="true">&larr;</span> Back to main website
+        </a>
+      </nav>
+
       {/* Header */}
       <header className="ugc-wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-5 pb-8 sm:py-5">
         <span className="order-1 font-bold text-lg tracking-tight">Isaiah Nguaiko <span style={{ color: "var(--u-muted)", fontWeight: 500 }}>Portfolio</span></span>
