@@ -144,17 +144,18 @@ function Share({ label, pct }: { label: string; pct: number }) {
   );
 }
 
-function Split({ platform, men }: { platform: string; men: number }) {
-  const women = Math.round((100 - men) * 10) / 10;
+function Split({ platform, men, women }: { platform: string; men: number; women?: number }) {
+  const w = women ?? Math.round((100 - men) * 10) / 10;
+  const rest = Math.max(0, Math.round((100 - men - w) * 10) / 10);
   return (
     <li>
       <div className="flex justify-between text-sm mb-2">
         <span className="font-semibold">{platform}</span>
-        <span style={{ color: "var(--u-muted)" }}>{men}% men, {women}% women</span>
+        <span style={{ color: "var(--u-muted)" }}>{men}% men, {w}% women{rest > 0 ? `, ${rest}% not listed` : ""}</span>
       </div>
-      <div className="flex h-2 rounded-full overflow-hidden" aria-hidden>
+      <div className="flex h-2 rounded-full overflow-hidden" style={{ background: "var(--u-line)" }} aria-hidden>
         <span style={{ width: `${men}%`, background: "var(--u-cobalt)" }} />
-        <span style={{ width: `${women}%`, background: "var(--u-sun)" }} />
+        <span style={{ width: `${w}%`, background: "var(--u-sun)" }} />
       </div>
     </li>
   );
@@ -467,10 +468,11 @@ export default function UgcPortfolio() {
           <div>
             <h1 className="font-extrabold tracking-tight max-w-[34rem]" style={{ fontSize: "clamp(2.3rem, 6vw, 4rem)", lineHeight: 1, letterSpacing: "-0.03em" }}>Want a post on my own page?</h1>
             <p className="mt-4 leading-relaxed max-w-[34rem]" style={{ color: "var(--u-muted)", fontSize: "1.05rem" }}>
-              On my own accounts I make short videos about social anxiety, dating and conversation, backed by research. I have{" "}
-              <strong style={{ color: "var(--u-ink)" }}>{audience.followers} followers</strong> across TikTok and Instagram,{" "}
-              <strong style={{ color: "var(--u-ink)" }}>{audience.views30d} views</strong> in the last 30 days and a{" "}
-              <strong style={{ color: "var(--u-ink)" }}>{audience.engagement} engagement rate</strong>.
+              On my own accounts I make short videos about social anxiety, dating and conversation, backed by research. On Instagram I have{" "}
+              <strong style={{ color: "var(--u-ink)" }}>{instagram.followers} followers</strong>, and my last {instagram.reels} reels reached{" "}
+              <strong style={{ color: "var(--u-ink)" }}>{fmt(instagram.avgReach)} accounts each</strong> on average, with{" "}
+              <strong style={{ color: "var(--u-ink)" }}>{fmt(instagram.avgLikes)} likes</strong> and{" "}
+              <strong style={{ color: "var(--u-ink)" }}>{instagram.engagement}% engagement</strong>. On TikTok I have {audience.tiktokFollowers} followers, and one video reached {audience.tiktokTop} views.
             </p>
             <ul className="mt-8">
               {sponsoredOffers.map((o) => (
@@ -488,12 +490,12 @@ export default function UgcPortfolio() {
           </div>
           <div className="rounded-[20px] p-6 md:p-8 self-start" style={{ background: "var(--u-card)" }}>
             <h3 className="font-bold text-xl">Who watches</h3>
-            <p className="text-sm mt-1" style={{ color: "var(--u-muted)" }}>From my Instagram and TikTok insights.</p>
+            <p className="text-sm mt-1" style={{ color: "var(--u-muted)" }}>Instagram&rsquo;s own insights, last 90 days, as of {igAsOf}. TikTok split from TikTok insights.</p>
             <h4 className="font-semibold mt-6 mb-3">Age, Instagram</h4>
             <ul className="space-y-2.5">{audience.age.map((a) => <Share key={a.label} {...a} />)}</ul>
             <h4 className="font-semibold mt-7 mb-3">Men and women</h4>
             <ul className="space-y-4">{audience.gender.map((g) => <Split key={g.platform} {...g} />)}</ul>
-            <h4 className="font-semibold mt-7 mb-3">Top countries</h4>
+            <h4 className="font-semibold mt-7 mb-3">Top countries, Instagram</h4>
             <ul className="space-y-2.5">{audience.countries.map((c) => <Share key={c.label} {...c} />)}</ul>
           </div>
         </div>

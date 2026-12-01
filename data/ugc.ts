@@ -49,32 +49,28 @@ export const instagram = {
   avgLikes: 3102,
   engagement: 8.6,
   topReelViews: "516K",
-  followers: "6.3K",
+  followers: "6,329",
 };
 
-// Audience numbers for sponsored posts on Mitch's own pages (moved from the old /partnerships media kit).
-// Entered by hand from IG/TikTok insights; update them here.
+// Audience for sponsored posts on Mitch's own pages.
+// Instagram rows come from the 1stCollab media kit (Instagram insights, same asOf as `instagram`).
+// TikTok gender is from TikTok insights. Update both by hand monthly.
 export const audience = {
-  followers: "12.2K",
-  views30d: "9.8M",
-  engagement: "19%",
+  tiktokFollowers: "6.3K",
+  tiktokTop: "4.2M",
   age: [
-    { label: "13 to 17", pct: 19.2 },
-    { label: "18 to 24", pct: 40.5 },
-    { label: "25 to 34", pct: 29.7 },
-    { label: "35 to 44", pct: 6.0 },
-    { label: "45+", pct: 4.6 },
+    { label: "13 to 17", pct: 18 },
+    { label: "18 to 24", pct: 42 },
+    { label: "25 to 34", pct: 30 },
   ],
   gender: [
-    { platform: "Instagram", men: 82.2 },
+    { platform: "Instagram", men: 57, women: 12 },
     { platform: "TikTok", men: 72 },
   ],
   countries: [
-    { label: "United States", pct: 55.5 },
-    { label: "United Kingdom", pct: 5.7 },
-    { label: "India", pct: 4.4 },
-    { label: "Philippines", pct: 1.8 },
-    { label: "Canada", pct: 1.2 },
+    { label: "United States", pct: 57 },
+    { label: "India", pct: 7 },
+    { label: "Philippines", pct: 3 },
   ],
 };
 
