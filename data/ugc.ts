@@ -40,6 +40,19 @@ export const ugcStats = stats as {
 export const UGC_EMAIL = "isaiahnguaiko6@gmail.com";
 export const UGC_INSTAGRAM = "https://instagram.com/zae.smiles";
 
+// Mitch's own Instagram, last 90 days, from Instagram insights via the 1stCollab media kit.
+// Update by hand on the 1st of each month: copy the numbers from the kit and change asOf.
+export const instagram = {
+  asOf: "2026-12-01",
+  reels: 22,
+  avgReach: 50062,
+  avgLikes: 3102,
+  engagement: 8.6,
+  topReelViews: "516K",
+  followers: "6.3K",
+  kit: "https://app.1stcollab.com/zaesmiles",
+};
+
 // Audience numbers for sponsored posts on Mitch's own pages (moved from the old /partnerships media kit).
 // Entered by hand from IG/TikTok insights; update them here.
 export const audience = {

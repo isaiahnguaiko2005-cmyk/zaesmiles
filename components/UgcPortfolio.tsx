@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ugcClips, ugcStats, audience, sponsoredOffers, NEEDS, UGC_EMAIL, UGC_INSTAGRAM, type Need, type UgcClip, type UgcFormat } from "@/data/ugc";
+import { ugcClips, ugcStats, audience, instagram, sponsoredOffers, NEEDS, UGC_EMAIL, UGC_INSTAGRAM, type Need, type UgcClip, type UgcFormat } from "@/data/ugc";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 const total = ugcStats.total;
 const asOf = new Date(ugcStats.asOf + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-const FILTERS: ("All" | UgcFormat)[] = ["All", "Talking", "Voiceover", "Lifestyle"];
+const igAsOf = new Date(instagram.asOf + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const FILTERS:("All" | UgcFormat)[] = ["All", "Talking", "Voiceover", "Lifestyle"];
 const HERO_ID = "yhwh-gold-talk";
 
 const ANGLE_LABELS: Record<string, string> = {
@@ -43,7 +44,7 @@ const faqs = [
   { q: "Can you run as paid ads or from your handle?", a: "Yes. Paid-ad usage is quoted by length, usually 30, 60 or 90 days. Whitelisting and Spark codes are available too." },
   { q: "How fast is turnaround?", a: "Usually 5 to 7 days after the product arrives. Rush is possible." },
   { q: "Do you run dedicated accounts for apps?", a: "Yes. I can run a dedicated TikTok or Instagram account for your app (Canvas UGC) with 1 to 2 posts a day." },
-  { q: "Where do the stats come from?", a: `Meta ad reports through Trybe for ${total.ads} YHWH Timepieces ads, as of ${asOf}. “Watched” is the average share of each video people viewed.` },
+  { q: "Where do the stats come from?", a: `Meta ad reports through Trybe for ${total.ads} YHWH Timepieces ads, as of ${asOf}. “Watched” is the average share of each video people viewed. The Instagram numbers come from Instagram's own insights, shown live in my 1stCollab media kit.` },
 ];
 
 function Retention({ watch, played }: { watch: number; played?: number }) {
@@ -335,8 +336,8 @@ export default function UgcPortfolio() {
             <a href="#work" className="ugc-btn ugc-btn-ghost">Watch the work</a>
           </div>
           <p className="mt-8 text-sm leading-relaxed" style={{ color: "var(--u-muted)" }}>
-            On my own pages: one TikTok reached 4.2M views, with 6.3K followers on TikTok and 5.9K on{" "}
-            <a href={UGC_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="underline">Instagram</a>.
+            My own pages are where I test hooks. My last {instagram.reels} Instagram reels reached {fmt(instagram.avgReach)} accounts each on average, with {instagram.engagement}% engagement, and the top one hit {instagram.topReelViews} views. One TikTok reached 4.2M.{" "}
+            <a href={instagram.kit} target="_blank" rel="noopener noreferrer" className="underline">See the Instagram numbers</a> (last 90 days, as of {igAsOf}).
           </p>
         </div>
 
