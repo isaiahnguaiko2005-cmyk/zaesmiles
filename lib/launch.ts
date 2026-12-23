@@ -1,14 +1,14 @@
 // Single source of truth for the Mitch Protocol launch. Change values here and
 // every countdown, price and "% off" label on the site follows.
 
-/** Launch moment: Wed Dec 23, 2026, 9:00 AM Eastern (EST, UTC-5). Moved from Dec 16 on 2026-12-16. */
-export const LAUNCH_AT = "2026-12-23T09:00:00-05:00";
-export const LAUNCH_LABEL = "Dec 23";
+/** Launch moment: Fri Jan 1, 2027, 9:00 AM Eastern (EST, UTC-5). Moved from Dec 23 on 2026-12-23. */
+export const LAUNCH_AT = "2027-01-01T09:00:00-05:00";
+export const LAUNCH_LABEL = "Jan 1";
 export const LAUNCH_TIME_LABEL = "9:00 AM Eastern";
 
 /**
  * Pre-launch rule: the waitlist price is never shown publicly. It is revealed
- * only in the Dec 23 launch emails. Flip to true when the cart opens.
+ * only in the Jan 1 launch emails. Flip to true when the cart opens.
  */
 export const PRICE_PUBLIC = false;
 
