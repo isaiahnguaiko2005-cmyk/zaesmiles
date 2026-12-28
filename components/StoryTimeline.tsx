@@ -29,7 +29,7 @@ const entries: { when: string; title: string; body: string[] }[] = [
     when: "Rebuilding",
     title: "Becoming someone I could respect",
     body: [
-      "I got deliberate about my body, my discipline, my appearance, and how I showed up socially. Not to impress anyone, but because I wanted to be someone I actually respected. That's still the whole philosophy behind UNMONITORED: you're not permanently defined by where you came from or what's been done to you. You can rebuild, on purpose.",
+      "I got deliberate about my body, my discipline, my appearance, and how I showed up socially. Not to impress anyone, but because I wanted to be someone I actually respected. That's still the whole philosophy behind everything I teach: you're not permanently defined by where you came from or what's been done to you. You can rebuild, on purpose.",
     ],
   },
   {
@@ -43,7 +43,7 @@ const entries: { when: string; title: string; body: string[] }[] = [
     when: "First Real Traction",
     title: "The trial reel",
     body: [
-      "At one point Instagram was pulling close to 12M monthly views. A single trial reel — what I started calling the \"Milkman method\" — did around 15 million views on its own and brought in about 1,600 followers. That was the moment I stopped thinking of this as posting videos and started thinking about it as a business.",
+      "At one point Instagram was pulling close to 12M monthly views. A single trial reel, what I started calling the \"Milkman method\", did around 15 million views on its own and brought in about 1,600 followers. That was the moment I stopped thinking of this as posting videos and started thinking about it as a business.",
     ],
   },
   {
@@ -57,21 +57,21 @@ const entries: { when: string; title: string; body: string[] }[] = [
     when: "Working Through It",
     title: "Building this on the side of full shifts",
     body: [
-      "None of this happened from a comfortable starting position. I've worked Sheetz, two stints at Amazon pulling 50-60 hour weeks, and Panera in between, while trying to keep a business and school moving at the same time. There were real stretches where I had to think hard about food, gas, and rent. That's part of the story too — I'm not building this from a position of already having it figured out.",
+      "None of this happened from a comfortable starting position. I've worked Sheetz, two stints at Amazon pulling 50-60 hour weeks, and Panera in between, while trying to keep a business and school moving at the same time. There were real stretches where I had to think hard about food, gas, and rent. That's part of the story too, I'm not building this from a position of already having it figured out.",
     ],
   },
   {
     when: "June 30, 2026",
-    title: "Project 300K begins",
+    title: "UNMONITORED goes live",
     body: [
-      "I launched UNMONITORED and started Project 300K in public: 183 days, a live tracker, a revenue goal, and the Jaguar Fund as a way to make the whole thing accountable instead of private. Nothing edited out, including the weeks that don't go well.",
+      "I launched UNMONITORED, a book and 90-day system for people who get stuck in their own head around others.",
     ],
   },
   {
     when: "Right Now",
     title: "What this is actually for",
     body: [
-      "The goal was never just to escape where I started. It's to build something real, and then use it to help other people recognize the same patterns faster than I did — in relationships, in confidence, in believing they can rebuild themselves on purpose. That's the whole point of everything I post.",
+      "The goal was never just to escape where I started. It's to build something real, and then use it to help other people recognize the same patterns faster than I did, in relationships, in confidence, in believing they can rebuild themselves on purpose. That's the whole point of everything I post.",
     ],
   },
 ];

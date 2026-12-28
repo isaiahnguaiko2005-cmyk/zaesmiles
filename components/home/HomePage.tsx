@@ -36,7 +36,6 @@ const MORE_PAGES = [
   { label: "Free guides", href: "/guides" },
   { label: "Podcast", href: "/podcast" },
   { label: "Products", href: "/products" },
-  { label: "Coaching", href: "/coaching" },
   { label: "Ask me something", href: "/ask" },
 ];
 

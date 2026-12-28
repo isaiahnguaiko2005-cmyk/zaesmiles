@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -29,7 +30,7 @@ const MODES: Record<
     eyebrow: "Ask Me Anything",
     heading: "Ask for Advice",
     intro:
-      "Stuck on something specific? Drop it here. This isn't about the site or my products, it's for real questions about social anxiety and getting unstuck. I read every one and answer the best in my content and in the Discord.",
+      "Stuck on something with a friend, a crush or a group you want to join? Tell me what's going on. I read every one and answer the best in my content and in the Discord.",
     placeholder: "What are you actually stuck on right now?",
     button: "Send My Question",
     successNote:
@@ -103,6 +104,14 @@ export default function Ask() {
             >
               {copy.intro}
             </p>
+            <Image
+              src="/zae-talks-cover.webp"
+              alt="Zae Talks podcast cover"
+              width={900}
+              height={900}
+              unoptimized
+              className="mt-8 h-auto w-40 sm:w-56 lg:mt-10 lg:w-full lg:max-w-[380px]"
+            />
           </div>
 
           {/* Form */}
