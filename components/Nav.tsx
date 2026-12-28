@@ -10,6 +10,7 @@ const LINKS: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Free Guides", href: "/guides" },
+  { label: "Podcast", href: "/podcast" },
   { label: "Products", href: "/products" },
   { label: "For Brands", href: "/ugc" },
   { label: "Ask", href: "/ask" },

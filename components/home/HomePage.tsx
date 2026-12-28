@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import ClickLink from "@/components/ClickLink";
 import WaitlistForm from "@/components/WaitlistForm";
+import ListenButtons from "@/components/podcast/ListenButtons";
 import { SOCIALS } from "@/components/SocialIcons";
+import { PODCAST } from "@/data/podcast";
 import guides from "@/data/guides.json";
 import { UGC_EMAIL } from "@/data/ugc";
 
@@ -32,6 +34,7 @@ const SOUNDS_LIKE = [
 const MORE_PAGES = [
   { label: "About", href: "/about" },
   { label: "Free guides", href: "/guides" },
+  { label: "Podcast", href: "/podcast" },
   { label: "Products", href: "/products" },
   { label: "Coaching", href: "/coaching" },
   { label: "Ask me something", href: "/ask" },
@@ -151,9 +154,28 @@ export default function HomePage() {
         <WaitlistForm source="home" focusOnHash look="home" />
       </section>
 
-      {/* Zae Talks goes here once episode 1 has real YouTube and Spotify links. */}
-
       <section className="bg-ink2 py-14 lg:py-24">
+        <div className={`${SPLIT} lg:items-center`}>
+          <Image
+            src={PODCAST.cover}
+            alt={PODCAST.coverAlt}
+            width={900}
+            height={900}
+            unoptimized
+            className="h-auto w-full max-w-[420px] rounded-[10px]"
+          />
+          <div className="flex flex-col gap-4 lg:gap-5">
+            <h2 className="home-h2">{PODCAST.name}</h2>
+            <p className="home-p">{PODCAST.about}</p>
+            <ListenButtons place="home" />
+            <Link href="/podcast" className="home-link self-start">
+              See the podcast page
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 lg:py-24">
         <div className={SPLIT}>
           <h2 className="home-h2">I had to learn this too</h2>
           <div className="flex flex-col gap-3.5">
@@ -168,19 +190,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={`${SPLIT} py-14 lg:py-24`}>
-        <h2 className="home-h2">Follow along</h2>
-        <ul>
-          {SOCIALS.map(({ id, name, handle, href, Icon }) => (
-            <li key={id} className="home-rule">
-              <ClickLink href={href} click={`${id}-bottom`} className="home-follow">
-                <Icon size={24} />
-                <span>{name}</span>
-                <span className="home-muted text-[15px] font-normal">{handle}</span>
-              </ClickLink>
-            </li>
-          ))}
-        </ul>
+      <section className="bg-ink2 py-14 lg:py-24">
+        <div className={SPLIT}>
+          <h2 className="home-h2">Follow along</h2>
+          <ul>
+            {SOCIALS.map(({ id, name, handle, href, Icon }) => (
+              <li key={id} className="home-rule">
+                <ClickLink href={href} click={`${id}-bottom`} className="home-follow">
+                  <Icon size={24} />
+                  <span>{name}</span>
+                  <span className="home-muted text-[15px] font-normal">{handle}</span>
+                </ClickLink>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <footer className="home-rule">

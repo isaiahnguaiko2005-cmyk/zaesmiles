@@ -4,6 +4,7 @@ import { SOCIALS } from "./SocialIcons";
 const FOOTER_LINKS = [
   { label: "About", href: "/about" },
   { label: "Free Guides", href: "/guides" },
+  { label: "Podcast", href: "/podcast" },
   { label: "Products", href: "/products" },
   { label: "For Brands", href: "/ugc" },
   { label: "Ask Mitch", href: "/ask" },
