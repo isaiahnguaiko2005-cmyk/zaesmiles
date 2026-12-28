@@ -18,7 +18,7 @@ const MOVES = [
   ["Open", "Say what you notice, plus your opinion on it."],
   ["Hold", "Stay in it past the point where most conversations die."],
   ["Pivot", "Follow one detail, opinion or feeling they gave you."],
-  ["Spark", "Make a playful guess instead of asking an interview question."],
+  ["Spark", "Notice what lights them up, and stay on it."],
   ["Bridge", "Invite them to something real, on a real day."],
 ];
 

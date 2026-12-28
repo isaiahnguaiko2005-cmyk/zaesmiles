@@ -1,9 +1,9 @@
 import "./ugc.css";
-import { Bricolage_Grotesque } from "next/font/google";
+import localFont from "next/font/local";
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+const bricolage = localFont({
+  src: "../fonts/bricolage-grotesque-latin.woff2",
+  weight: "200 800",
   variable: "--font-ugc",
   display: "swap",
 });

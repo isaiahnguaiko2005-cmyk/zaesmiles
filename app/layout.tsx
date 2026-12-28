@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -11,21 +11,21 @@ import SiteChrome from "@/components/SiteChrome";
 // domain that actually resolves. Swap to the custom domain once one is bought.
 const SITE_URL = "https://zaesmiles.vercel.app";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// Fonts live in the repo instead of coming from Google at build time: a Vercel build
+// failed because Google answered with a font address Next.js could not read.
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
+  weight: "300 700",
   variable: "--font-cormorant",
-  // Explicit (it's the default) so this font's build hash changes: Vercel's
-  // build cache had served HTML with the previous build's Cormorant class,
-  // leaving --font-cormorant empty and every serif heading in Outfit.
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  // 700 and 800 are the home page headings; without them the browser fakes bold.
-  weight: ["300", "400", "500", "600", "700", "800"],
+const outfit = localFont({
+  src: "./fonts/outfit-latin.woff2",
+  weight: "100 900",
   variable: "--font-outfit",
+  display: "swap",
 });
 
 export const viewport: Viewport = {
