@@ -17,13 +17,13 @@ const MODES: Record<
   }
 > = {
   Podcast: {
-    eyebrow: "Coming Soon",
+    eyebrow: "Zae Talks: Life in Your 20s",
     heading: "Ask the Podcast",
     intro:
-      "Long-form conversations on social anxiety and figuring life out, for anyone who feels stuck. Dropping on Spotify soon. The show isn't live yet, but you can send a question now and I'll answer real ones in the first episode.",
-    placeholder: "What do you want answered in the first episode?",
+      "Zae Talks is my podcast about friends, people and figuring out your 20s. Send me a real question and I might answer it in an episode.",
+    placeholder: "What do you want me to talk about?",
     button: "Submit Podcast Question",
-    successNote: "It might get answered in the first episode. Thanks for asking.",
+    successNote: "I might answer it in an episode. Thanks for asking.",
   },
   Advice: {
     eyebrow: "Ask Me Anything",
