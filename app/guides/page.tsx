@@ -3,7 +3,7 @@ import FreeGuides from "@/components/FreeGuides";
 
 export const metadata: Metadata = {
   title: "Free Guides — Zae Smiles",
-  description: "Free guides on social anxiety, dating psychology, and conversation. No email required.",
+  description: "Free guides on starting conversations, making friends and dating. No email needed.",
 };
 
 export default function GuidesPage() {

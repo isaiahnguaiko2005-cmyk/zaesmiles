@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
@@ -22,8 +23,8 @@ const cormorant = Cormorant_Garamond({
 
 const outfit = Outfit({
   subsets: ["latin"],
-  // 600 is the hero headline weight; without it the browser fakes bold.
-  weight: ["300", "400", "500", "600"],
+  // 700 and 800 are the home page headings; without them the browser fakes bold.
+  weight: ["300", "400", "500", "600", "700", "800"],
   variable: "--font-outfit",
 });
 
@@ -34,13 +35,13 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Zae Smiles — UNMONITORED",
+  title: "Mitch (@zae.smiles)",
   description:
-    "Stop monitoring yourself. Start being in the room. UNMONITORED is a 90-day recalibration system for social anxiety.",
+    "I teach you how to turn people you meet into real friends. Get the free conversation formula, no email needed.",
   openGraph: {
-    title: "Zae Smiles — UNMONITORED",
+    title: "Mitch (@zae.smiles)",
     description:
-      "Social anxiety is not a personality trait. It is a calibration problem. I built UNMONITORED to fix it at the source.",
+      "I teach you how to turn people you meet into real friends. Get the free conversation formula, no email needed.",
     url: SITE_URL,
     siteName: "Zae Smiles",
   },
@@ -70,6 +71,7 @@ export default function RootLayout({
           <Footer />
           <StickyCTA />
         </SiteChrome>
+        <Analytics />
       </body>
     </html>
   );

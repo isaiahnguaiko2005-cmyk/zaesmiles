@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DiscordIcon, InstagramIcon, SOCIAL_LINKS, TikTokIcon } from "./SocialIcons";
+import { SOCIALS } from "./SocialIcons";
 
 const FOOTER_LINKS = [
   { label: "About", href: "/about" },
@@ -8,12 +8,6 @@ const FOOTER_LINKS = [
   { label: "For Brands", href: "/ugc" },
   { label: "Ask Mitch", href: "/ask" },
   { label: "Coaching", href: "/coaching" },
-];
-
-const SOCIALS = [
-  { label: "Instagram", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
-  { label: "TikTok", href: SOCIAL_LINKS.tiktok, Icon: TikTokIcon },
-  { label: "Discord", href: SOCIAL_LINKS.discord, Icon: DiscordIcon },
 ];
 
 export default function Footer() {
@@ -39,11 +33,11 @@ export default function Footer() {
               className="font-outfit font-light text-sm"
               style={{ color: "rgba(245,240,232,0.5)" }}
             >
-              Stop monitoring. Be in the room.
+              Find your people and keep them.
             </p>
 
             <div className="flex items-center gap-1 mt-5 -ml-3">
-              {SOCIALS.map(({ label, href, Icon }) => (
+              {SOCIALS.map(({ name: label, href, Icon }) => (
                 <a
                   key={label}
                   href={href}
@@ -82,7 +76,7 @@ export default function Footer() {
             borderTop: "1px solid rgba(245,240,232,0.06)",
           }}
         >
-          <span>&copy; 2026 UNMONITORED. All rights reserved.</span>
+          <span>&copy; 2026 Zae Smiles. All rights reserved.</span>
           <span>Built by @zae.smiles</span>
         </div>
       </div>

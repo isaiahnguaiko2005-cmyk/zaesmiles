@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { DiscordIcon, InstagramIcon, SOCIAL_LINKS, TikTokIcon } from "./SocialIcons";
+import { DiscordIcon, SOCIAL_LINKS, SOCIALS } from "./SocialIcons";
 
 const LINKS: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
@@ -188,11 +188,7 @@ export default function Nav() {
           })}
 
           <div className="flex items-center gap-2 px-4 pt-4 mt-2" style={{ borderTop: "1px solid rgba(196,160,106,0.15)" }}>
-            {[
-              { label: "Instagram", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
-              { label: "TikTok", href: SOCIAL_LINKS.tiktok, Icon: TikTokIcon },
-              { label: "Discord", href: SOCIAL_LINKS.discord, Icon: DiscordIcon },
-            ].map(({ label, href, Icon }) => (
+            {SOCIALS.map(({ name: label, href, Icon }) => (
               <a
                 key={label}
                 href={href}

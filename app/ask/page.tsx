@@ -3,7 +3,7 @@ import Ask from "@/components/Ask";
 
 export const metadata: Metadata = {
   title: "Ask Mitch — Zae Smiles",
-  description: "Ask a question for the UNMONITORED podcast.",
+  description: "Ask me a real question about people, friends or conversation.",
 };
 
 export default function AskPage() {

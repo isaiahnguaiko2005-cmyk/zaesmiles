@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { countClick } from "@/lib/clicks";
 import { LAUNCH_LABEL, LAUNCH_TIME_LABEL } from "@/lib/launch";
 
 type Status = "idle" | "sending" | "done" | "error";
@@ -8,9 +9,12 @@ type Status = "idle" | "sending" | "done" | "error";
 export default function WaitlistForm({
   source = "products",
   focusOnHash = false,
+  look = "site",
 }: {
   source?: string;
   focusOnHash?: boolean;
+  /** "home" matches the rounder home page and shows the label above the box. */
+  look?: "site" | "home";
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [email, setEmail] = useState("");
@@ -18,11 +22,19 @@ export default function WaitlistForm({
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
 
-  // A link ending in #join opens the page with the email box ready to type in.
+  const home = look === "home";
+
+  // A link ending in #join (or #waitlist, on the home page) lands with the email box ready to type in.
   useEffect(() => {
-    if (focusOnHash && window.location.hash === "#join") {
-      inputRef.current?.focus({ preventScroll: true });
-    }
+    if (!focusOnHash) return;
+    const focusBox = () => {
+      if (["#join", "#waitlist"].includes(window.location.hash)) {
+        inputRef.current?.focus({ preventScroll: true });
+      }
+    };
+    focusBox();
+    window.addEventListener("hashchange", focusBox);
+    return () => window.removeEventListener("hashchange", focusBox);
   }, [focusOnHash]);
 
   async function onSubmit(e: FormEvent) {
@@ -39,6 +51,7 @@ export default function WaitlistForm({
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
       setStatus("done");
+      countClick("waitlist-joined");
       setMessage(
         `You're on the list. Your founding-price link arrives by email on ${LAUNCH_LABEL} at ${LAUNCH_TIME_LABEL}. Check your spam or promotions folder for a confirmation email and mark it "not spam" so it reaches you.`
       );
@@ -64,8 +77,8 @@ export default function WaitlistForm({
   return (
     <form onSubmit={onSubmit} noValidate>
       <div className="flex flex-col gap-2">
-        <label htmlFor={`waitlist-email-${source}`} className="sr-only">
-          Email address
+        <label htmlFor={`waitlist-email-${source}`} className={home ? "text-[15px] font-medium" : "sr-only"}>
+          {home ? "Your email" : "Email address"}
         </label>
         <input
           id={`waitlist-email-${source}`}
@@ -80,8 +93,8 @@ export default function WaitlistForm({
           spellCheck={false}
           aria-invalid={status === "error" || undefined}
           aria-describedby={status === "error" ? `waitlist-error-${source}` : undefined}
-          className="field-dark flex-1 font-outfit text-base sm:text-sm px-4"
-          style={{ minHeight: "48px" }}
+          className={home ? "home-field" : "field-dark flex-1 font-outfit text-base sm:text-sm px-4"}
+          style={home ? undefined : { minHeight: "48px" }}
         />
         {/* honeypot: real visitors never see or fill this */}
         <input
@@ -97,14 +110,14 @@ export default function WaitlistForm({
         <button
           type="submit"
           disabled={status === "sending"}
-          className="btn btn-gold"
+          className={home ? "home-btn home-btn-gold mt-2" : "btn btn-gold"}
         >
           {status === "sending" ? "Joining…" : "Join the waitlist"}
         </button>
       </div>
       <p
-        className="font-outfit font-light text-xs mt-2"
-        style={{ color: "rgba(245,240,232,0.45)" }}
+        className={home ? "home-muted text-[13px] leading-normal mt-3" : "font-outfit font-light text-xs mt-2"}
+        style={home ? undefined : { color: "rgba(245,240,232,0.45)" }}
       >
         By joining you agree to get emails about The Mitch Protocol and related free guides. Unsubscribe anytime.
       </p>

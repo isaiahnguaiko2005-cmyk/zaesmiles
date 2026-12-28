@@ -4,6 +4,7 @@
 export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/zae.smiles",
   tiktok: "https://www.tiktok.com/@zae.smiles0",
+  youtube: "https://www.youtube.com/@zaesmiles",
   discord: "https://discord.gg/vWhm6srVqz",
 } as const;
 
@@ -68,3 +69,11 @@ export function CheckIcon({ size = 16 }: IconProps) {
     </svg>
   );
 }
+
+/** Every account, in the order it is shown. The home page, nav and footer all read this list. */
+export const SOCIALS = [
+  { id: "instagram", name: "Instagram", handle: "@zae.smiles", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
+  { id: "tiktok", name: "TikTok", handle: "@zae.smiles0", href: SOCIAL_LINKS.tiktok, Icon: TikTokIcon },
+  { id: "youtube", name: "YouTube", handle: "@zaesmiles", href: SOCIAL_LINKS.youtube, Icon: YouTubeIcon },
+  { id: "discord", name: "Discord", handle: "The Mitch Collective", href: SOCIAL_LINKS.discord, Icon: DiscordIcon },
+];

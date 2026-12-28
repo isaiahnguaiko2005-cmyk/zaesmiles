@@ -6,7 +6,7 @@ import JaguarFType from "@/components/JaguarFType";
 
 export const metadata: Metadata = {
   title: "About Mitch — Zae Smiles",
-  description: "The story behind UNMONITORED, Project 300K, and why social anxiety is a calibration problem, not a personality trait.",
+  description: "How I got here: thousands of hours of practicing with people and studying the psychology behind it.",
 };
 
 export default function AboutPage() {

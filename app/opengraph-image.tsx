@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Zae Smiles — UNMONITORED";
+export const alt = "Mitch: I teach you how to turn people you meet into real friends.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,13 +52,11 @@ export default async function OGImage() {
             style={{
               display: "flex",
               color: "#C4A06A",
-              fontSize: 22,
-              letterSpacing: 6,
-              textTransform: "uppercase",
+              fontSize: 28,
               marginBottom: 24,
             }}
           >
-            ZAE.SMILES
+            I&apos;m Mitch.
           </div>
           <div
             style={{
@@ -71,8 +69,9 @@ export default async function OGImage() {
               marginBottom: 28,
             }}
           >
-            <span>Stop monitoring yourself.</span>
-            <span>Start being in the room.</span>
+            <span>I teach you how to turn</span>
+            <span>people you meet into</span>
+            <span>real friends.</span>
           </div>
           <div
             style={{
@@ -82,7 +81,7 @@ export default async function OGImage() {
               fontWeight: 300,
             }}
           >
-            UNMONITORED · Project 300K
+            Get the free conversation formula
           </div>
         </div>
       </div>
