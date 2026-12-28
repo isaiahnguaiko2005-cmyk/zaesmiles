@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import About from "@/components/About";
 import StoryTimeline from "@/components/StoryTimeline";
-import Project300K from "@/components/Project300K";
-import JaguarFType from "@/components/JaguarFType";
 
 export const metadata: Metadata = {
   title: "About Mitch — Zae Smiles",
@@ -14,8 +12,6 @@ export default function AboutPage() {
     <>
       <About />
       <StoryTimeline />
-      <Project300K />
-      <JaguarFType />
     </>
   );
 }

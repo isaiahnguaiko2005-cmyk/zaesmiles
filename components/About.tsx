@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { LAUNCH_LABEL } from "@/lib/launch";
 
 export default function About() {
   const [imgError, setImgError] = useState(false);
@@ -42,13 +43,13 @@ export default function About() {
                     className="font-outfit text-sm"
                     style={{ color: "rgba(12,15,20,0.4)" }}
                   >
-                    Photo coming soon
+                    Mitch
                   </span>
                 </div>
               ) : (
                 <Image
                   src="/mitch.webp"
-                  alt="Mitch, creator of UNMONITORED"
+                  alt="Mitch (@zae.smiles)"
                   fill
                   unoptimized
                   className="object-cover"
@@ -81,21 +82,18 @@ export default function About() {
               style={{ color: "var(--ink)", fontSize: "1rem" }}
             >
               <p>
-                I am a 21-year-old content creator and founder building
-                UNMONITORED, a book and 90-day recalibration system for people
-                who are socially exhausted, not socially unskilled.
+                I&apos;m 21, and I teach you how to turn people you meet into
+                real friends.
               </p>
               <p>
-                Social anxiety is not a personality trait. It is a calibration
-                problem. I built UNMONITORED to fix it at the source.
+                I had to learn this too. I put thousands of hours into
+                practicing with people and studying the psychology behind it.
+                Now I teach the parts that worked.
               </p>
               <p>
-                Project 300K is the 183-day public challenge (June 30 – Dec 30)
-                where I grow this brand to 300,000 followers across TikTok
-                and Instagram, while building a real business around it. I
-                document everything, and it&apos;s all laid out
-                next: the goals, the live tracker, and the reasoning behind
-                every part of it.
+                The Mitch Protocol is my full system for turning people you
+                meet into real friends. It opens {LAUNCH_LABEL}, and the
+                waitlist hears first.
               </p>
             </div>
           </div>

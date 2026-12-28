@@ -466,7 +466,7 @@ export default function UgcPortfolio() {
           <div>
             <h1 className="font-extrabold tracking-tight max-w-[34rem]" style={{ fontSize: "clamp(2.3rem, 6vw, 4rem)", lineHeight: 1, letterSpacing: "-0.03em" }}>Want a post on my own page?</h1>
             <p className="mt-4 leading-relaxed max-w-[34rem]" style={{ color: "var(--u-muted)", fontSize: "1.05rem" }}>
-              On my own accounts I make short videos about social anxiety, dating and conversation, backed by research. I have{" "}
+              On my own accounts I make short videos about making friends, conversation and dating, backed by research. I have{" "}
               <strong style={{ color: "var(--u-ink)" }}>{audience.followers} followers</strong> across TikTok and Instagram,{" "}
               <strong style={{ color: "var(--u-ink)" }}>{audience.views30d} views</strong> in the last 30 days and a{" "}
               <strong style={{ color: "var(--u-ink)" }}>{audience.engagement} engagement rate</strong>.

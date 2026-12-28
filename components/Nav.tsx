@@ -13,7 +13,6 @@ const LINKS: { label: string; href: string }[] = [
   { label: "Products", href: "/products" },
   { label: "For Brands", href: "/ugc" },
   { label: "Ask", href: "/ask" },
-  { label: "Coaching", href: "/coaching" },
 ];
 
 export default function Nav() {

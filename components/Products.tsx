@@ -9,11 +9,7 @@ import WaitlistForm from "./WaitlistForm";
 import FoundingPrice from "./FoundingPrice";
 import { CheckIcon } from "./SocialIcons";
 import {
-  FOUNDING_PERCENT_OFF,
-  PRICE_PUBLIC,
-  LAUNCH_LABEL,
   PROTOCOL_INCLUDES,
-  WAITLIST_JOIN_PATH,
   WAITLIST_PATH,
 } from "../lib/launch";
 
@@ -108,38 +104,21 @@ export default function Products() {
           className="font-outfit font-light mb-10"
           style={{ color: "rgba(12,15,20,0.62)" }}
         >
-          Paid systems built to fix social anxiety at the root.
+          For when you want more than the free guides.
         </p>
 
-        <Link
-          href={WAITLIST_JOIN_PATH}
-          className="card-lift group flex items-center justify-between gap-4 flex-wrap mb-10 px-6 py-4"
-          style={{
-            backgroundColor: "var(--ink)",
-            border: "1px solid var(--gold)",
-            minHeight: "56px",
-          }}
-        >
-          <span className="font-outfit text-sm" style={{ color: "var(--cream)" }}>
-            <span
-              className="font-medium uppercase tracking-widest text-xs mr-3"
-              style={{ color: "var(--gold)" }}
-            >
-              Waitlist open
-            </span>
-            The Mitch Protocol launches {LAUNCH_LABEL}. {PRICE_PUBLIC ? <>Waitlist members get {FOUNDING_PERCENT_OFF}% off.</> : <>The waitlist gets it first.</>}
-          </span>
-          <span
-            className="font-outfit text-sm font-medium uppercase tracking-wide transition-transform duration-200 group-hover:translate-x-1"
-            style={{ color: "var(--gold)" }}
-          >
-            Join the waitlist&nbsp;&rarr;
-          </span>
-        </Link>
+        {/* Flagship: the Mitch Protocol */}
+        <div className="grid gap-8 mb-8">
+          {products.map((product, i) => (
+            <Reveal key={product.id} delay={i * 60}>
+              <ProductCard product={product} />
+            </Reveal>
+          ))}
+        </div>
 
-        {/* UNMONITORED flagship card */}
+        {/* UNMONITORED */}
         <Reveal
-          className="premium-glow mb-8 p-8 lg:p-12"
+          className="p-8 lg:p-12"
           style={{
             backgroundColor: "var(--ink)",
             border: "1px solid var(--gold)",
@@ -151,9 +130,9 @@ export default function Products() {
                 className="font-outfit text-xs uppercase tracking-widest font-medium block mb-4"
                 style={{ color: "var(--gold)" }}
               >
-                Flagship Product
+                Book + 90-day system
               </span>
-              <h3
+              <h2
                 className="font-cormorant font-semibold mb-3"
                 style={{
                   color: "var(--cream)",
@@ -162,7 +141,7 @@ export default function Products() {
                 }}
               >
                 UNMONITORED
-              </h3>
+              </h2>
               <p
                 className="font-outfit font-light mb-4"
                 style={{ color: "rgba(245,240,232,0.7)" }}
@@ -173,14 +152,11 @@ export default function Products() {
                 className="font-outfit font-light leading-relaxed mb-8"
                 style={{ color: "rgba(245,240,232,0.6)", fontSize: "0.9375rem" }}
               >
-                You know the version of you that talks easily with people you
-                are comfortable with, then vanishes the second the stakes rise.
-                That is not shyness or low confidence. It is a calibration
-                problem: your brain running self-monitoring at 4 to 5 times
-                normal volume, crashing the working memory the conversation
-                needed. UNMONITORED is the 90-day system that recalibrates it at
-                the source. 5 phases, in order, because the sequence is what
-                makes the change hold instead of fade.
+                You know the version of you that talks easily with close
+                friends, then disappears when you care what someone thinks.
+                You&apos;re so busy watching yourself that you lose the
+                conversation. UNMONITORED is a book and a 90-day system for
+                getting out of your head, in 5 phases, in order.
               </p>
               <div className="flex items-center gap-6 flex-wrap">
                 <span
@@ -267,43 +243,6 @@ export default function Products() {
           </div>
         </Reveal>
 
-        {/* Additional paid products + coming soon */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {products.map((product, i) => (
-            <Reveal key={product.id} delay={i * 60}>
-              <ProductCard product={product} />
-            </Reveal>
-          ))}
-          <div
-            className="p-8 flex flex-col justify-center"
-            style={{
-              backgroundColor: "var(--cream2)",
-              border: "1px dashed rgba(138,158,140,0.6)",
-              minHeight: "160px",
-              opacity: 0.7,
-            }}
-            aria-label="More products coming soon"
-          >
-            <span
-              className="font-outfit text-xs uppercase tracking-widest font-medium mb-3 block"
-              style={{ color: "var(--sage-deep)" }}
-            >
-              Coming Soon
-            </span>
-            <h4
-              className="font-cormorant font-semibold text-2xl mb-2"
-              style={{ color: "var(--ink)" }}
-            >
-              New Products
-            </h4>
-            <p
-              className="font-outfit font-light text-sm leading-relaxed"
-              style={{ color: "rgba(12,15,20,0.6)" }}
-            >
-              More paid systems and resources are on the way.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -316,7 +255,7 @@ function ProductCard({ product }: { product: Product }) {
   return (
     <div
       id={isRevamp ? "mitch-protocol" : undefined}
-      className={`relative overflow-hidden p-6 flex flex-col scroll-mt-28${
+      className={`relative overflow-hidden p-8 lg:p-12 scroll-mt-28${
         isRevamp ? "" : " card-lift"
       }${product.premium && !isRevamp ? " premium-glow" : ""}`}
       style={{
@@ -324,7 +263,8 @@ function ProductCard({ product }: { product: Product }) {
         border: isActive || isRevamp ? "1px solid var(--gold)" : "1px solid rgba(196,160,106,0.25)",
       }}
     >
-      <div className="flex flex-col flex-1">
+      <div className="grid lg:grid-cols-2 gap-10 items-start">
+      <div>
       <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
         <span
           className="font-outfit text-xs uppercase tracking-widest font-medium"
@@ -361,34 +301,18 @@ function ProductCard({ product }: { product: Product }) {
           </span>
         )}
       </div>
-      <h4
-        className="font-cormorant font-semibold text-xl mb-2"
-        style={{ color: "var(--cream)" }}
+      <h2
+        className="font-cormorant font-semibold mb-3"
+        style={{ color: "var(--cream)", fontSize: "clamp(2rem, 5vw, 3.5rem)", lineHeight: 1.1 }}
       >
         {product.title}
-      </h4>
+      </h2>
       <p
-        className="font-outfit font-light text-sm leading-relaxed flex-1 mb-5"
+        className="font-outfit font-light leading-relaxed mb-6"
         style={{ color: "rgba(245,240,232,0.65)" }}
       >
         {product.description}
       </p>
-      {isRevamp && (
-        <ul className="space-y-2 mb-5" aria-label={`What's in ${product.title}`}>
-          {PROTOCOL_INCLUDES.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-2 font-outfit font-light text-xs leading-relaxed"
-              style={{ color: "rgba(245,240,232,0.75)" }}
-            >
-              <span style={{ color: "var(--gold)" }}>
-                <CheckIcon size={14} />
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
-      )}
       {isRevamp && (
         <div className="mb-5">
           <FoundingPrice />
@@ -466,6 +390,24 @@ function ProductCard({ product }: { product: Product }) {
           Checkout and refunds run through Gumroad.
         </p>
       )}
+      </div>
+      <div>
+      {isRevamp && (
+        <ul className="space-y-3" aria-label={`What's in ${product.title}`}>
+          {PROTOCOL_INCLUDES.map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-3 font-outfit font-light text-sm leading-relaxed"
+              style={{ color: "rgba(245,240,232,0.75)" }}
+            >
+              <span style={{ color: "var(--gold)" }}>
+                <CheckIcon size={14} />
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      )}
       {product.proof && product.proof.length > 0 && (
         <div
           className="mt-6 pt-5"
@@ -474,6 +416,7 @@ function ProductCard({ product }: { product: Product }) {
           <ReviewRotator items={product.proof} label="Built on research" />
         </div>
       )}
+      </div>
       </div>
     </div>
   );

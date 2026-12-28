@@ -7,7 +7,6 @@ const FOOTER_LINKS = [
   { label: "Products", href: "/products" },
   { label: "For Brands", href: "/ugc" },
   { label: "Ask Mitch", href: "/ask" },
-  { label: "Coaching", href: "/coaching" },
 ];
 
 export default function Footer() {
