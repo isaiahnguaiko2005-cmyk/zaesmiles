@@ -78,5 +78,17 @@
     "codeword": "PREMISE",
     "dateAdded": "2026-07-10",
     "keywords": ["acceptance", "rejection", "rejection sensitivity", "self-fulfilling prophecy", "warmth", "expectation", "stinson", "bracing", "anxious attachment", "avoidant attachment", "secure attachment", "ambiguity", "premise swap", "expressed liking", "approach anxiety", "group entry"]
+  },
+  {
+    "id": "friendship-framework",
+    "title": "The Friendship Framework",
+    "description": "Every friendship is in one of three phases: growth, maintenance or decline. Check which one yours is in, then use the exact messages to bring it back.",
+    "category": "Keeping Friends",
+    "link": "https://drive.google.com/file/d/1Vj0hvcQTY_5pLsFVB5LfnmQkzy2GTNWk/view?usp=drive_link",
+    "linkLabel": "Download Free",
+    "codeword": "FRAMEWORK",
+    "dateAdded": "2026-12-29",
+    "leadsTo": "The Mitch Protocol",
+    "keywords": ["framework", "friendship framework", "friendship maintenance", "keeping friends", "drifting apart", "lost touch", "reconnect", "what to text", "decline check"]
   }
 ]

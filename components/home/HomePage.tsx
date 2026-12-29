@@ -15,6 +15,7 @@ function guide(id: string) {
 }
 
 const FORMULA = guide("the-mitch-effect");
+const FRAMEWORK = guide("friendship-framework");
 
 const MOVES = [
   ["Open", "Say what you notice, plus your opinion on it."],
@@ -55,9 +56,9 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* First screen: on a phone, the formula, the waitlist and every social fit above the fold. */}
+      {/* First screen: on a phone, both free guides, the waitlist and every social fit above the fold. */}
       <section className="mx-auto w-full max-w-[1120px] lg:grid lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-x-16 lg:px-10 lg:py-14">
-        <div className="relative h-[290px] w-full sm:h-[420px] lg:order-2 lg:aspect-[39/29] lg:h-auto lg:overflow-hidden lg:rounded-[10px]">
+        <div className="relative h-[230px] w-full sm:h-[420px] lg:order-2 lg:aspect-[39/29] lg:h-auto lg:overflow-hidden lg:rounded-[10px]">
           <Image
             src="/mitch-hero.webp"
             alt="Mitch smiling with a friend on a night out"
@@ -78,6 +79,9 @@ export default function HomePage() {
           <div className="flex flex-col gap-2.5 px-5 pt-4 sm:max-w-[420px] lg:px-0 lg:pt-8">
             <ClickLink href={FORMULA.link} click="formula-top" className="home-btn home-btn-gold">
               Get the free conversation formula
+            </ClickLink>
+            <ClickLink href={FRAMEWORK.link} click="framework-top" className="home-btn home-btn-gold">
+              Get the free friendship framework
             </ClickLink>
             <ClickLink href="#waitlist" click="waitlist-top" className="home-btn home-btn-line">
               Join the waitlist
